@@ -1,6 +1,6 @@
 # NEX — Nextendo external blockers and integration contract
 
-Updated: 8 November 2026.
+Updated: 7 December 2026.
 
 This document separates NEX-owned implementation work from values and service behavior that only Nextendo can confirm. The NEX Android application remains a public OAuth client:
 
@@ -19,6 +19,8 @@ The official [Developer Documentation](https://wiki.nextendo.network/developers)
 Those sources do **not** publish a complete client-side BAAS signing contract for third-party emulator clients. The retired [BAAS registration proposal](NEXTENDO_BAAS_REGISTRATION_REQUEST.md) records Nextendo's rejection of third-party client-generated RS256 tokens and per-installation JWK registration. Therefore NEX does not ship a client-side BAAS JWT builder, PEM import, Citron/DEN signer, generated JWK registration flow or OAuth-token fallback. The Eden ACC bridge remains present but its token cache is always cleared; NEX does not send a fabricated BAAS token.
 
 NEX requires Nextendo to provide a supported NEX-specific game-authentication flow, such as a server-issued BAAS id_token or an explicitly approved exchange. The required contract must specify the exact JWT claims and types, issuer/audience, PID binding, expiry, signature verification, key/attestation model and how the result is delivered to ACC/LoginEx. Until then, the game-authentication boundary remains disabled.
+
+The current [Developer Documentation](https://wiki.nextendo.network/developers) now describes the public-app `/api/nex-token` exchange, the 24-hour `nx2.` token, and placing that exact value in the BAAS `nnex` claim; it also describes the emulator-side id_token claim profile. The public [baas-jwks service](https://github.com/NextendoNetwork/baas-jwks) describes serving a public JWK, but its README does not define third-party client enrollment or authorize NEX to register an installation key. These public descriptions do not, by themselves, supersede the direct Nextendo rejection recorded in `NEXTENDO_BAAS_REGISTRATION_REQUEST.md`. NEX therefore implements the documented OAuth-to-`nx2.` separation but keeps client-side BAAS signing and ACC injection disabled until Nextendo explicitly confirms a supported NEX key-enrollment/signing path in writing. See [NEXTENDO_ONLINE_STATUS.md](NEXTENDO_ONLINE_STATUS.md) for the current checkpoint.
 
 Never import another emulator's account file, OAuth session, refresh token, game token, private key, JWK, client secret or attestation material. NEX sign-in is exclusively its own public OAuth Authorization Code + PKCE flow; encrypted NEX backups are the only supported session restore format.
 
