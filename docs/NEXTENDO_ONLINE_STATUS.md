@@ -24,7 +24,7 @@ The [Nextendo Developer Documentation](https://wiki.nextendo.network/developers)
 
 The documentation describes the emulator-side BAAS id_token profile (RS256, `iss`, `aud`, `typ=id_token`, `sub`, `jti`, device-related claims, `hm`, optional title version `tv`, and `nnex`). The public [nextendo-nex authbinding implementation](https://github.com/NextendoNetwork/nextendo-nex/blob/main/authbinding.go) confirms that the server extracts `nnex` from the JWT embedded in LoginEx extraData. That parser alone does not define the full trust/enrollment policy for a third-party signing key.
 
-The public [baas-jwks service](https://github.com/NextendoNetwork/baas-jwks) describes serving a public JWK for RS256 BAAS id_token verification. Its public README does not specify a third-party client enrollment procedure, an NEX-specific accepted `jku`, key-registration authorization, or a complete client-attestation contract.
+The public [baas-jwks service](https://github.com/NextendoNetwork/baas-jwks) describes serving a public JWK for RS256 BAAS id_token verification. Its public README does not specify a third-party client enrollment procedure, an NEX-specific accepted `jku`, key-registration authorization, or a complete client-attestation contract. Its published [`main.go`](https://github.com/NextendoNetwork/baas-jwks/blob/main/main.go) further says the JWKS is derived from the same fixed RSA private key used by `Ryujinx-Nextendo`'s `ManagerServer.GenerateIdToken()`, with the default `kid` `nextendo-baas-key-1`. This is not an NEX-issued key or permission to copy/reuse that private key.
 
 ## NEX implementation boundary
 
