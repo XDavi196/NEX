@@ -7,7 +7,8 @@ This file is the current status snapshot. Older BAAS/JWKS implementation notes i
 ## Source and build checkpoint
 
 - Development branch: `nex/eden-v0.2.0-rc1-nextendo`
-- Source head at this checkpoint: `17560c73c2e5997ff8061c2b2c3ba6f1f3587317`
+- Code baseline used by the latest verified build: `17560c73c2e5997ff8061c2b2c3ba6f1f3587317`.
+- The BAAS/JWKS follow-up after that build changed documentation only; it did not alter application or native code.
 - Latest verified Android build on this branch: Actions build #424, run [43593733232](https://github.com/XDavi196/NEX/actions/runs/43593733232), completed successfully.
 - Published preview: [NEX v0.1.0-alpha.424](https://github.com/XDavi196/NEX/releases/tag/v0.1.0-alpha.424).
 - The build confirms compilation and the checks reported by that workflow. It does not confirm live BAAS or multiplayer.
